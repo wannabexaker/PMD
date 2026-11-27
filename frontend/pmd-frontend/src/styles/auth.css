@@ -171,6 +171,11 @@
 
 .auth-card .form-field {
   gap: 4px;
+  align-content: start; /* side-by-side fields of different height (error line, hint) keep their inputs on one line */
+}
+
+.auth-card .field-error.is-reserved {
+  min-height: 1.1em; /* the live "passwords do not match" line must not push the form down while typing */
 }
 
 .auth-card .field-error {

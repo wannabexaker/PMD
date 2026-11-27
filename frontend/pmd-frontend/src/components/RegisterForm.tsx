@@ -355,7 +355,7 @@ export function RegisterForm({ onRegister, onGoogleLogin, loading, onSwitchToLog
                   {showConfirmPassword ? <EyeOffIcon /> : <EyeIcon />}
                 </button>
               </div>
-              <span id={mismatchId} className="field-error" aria-live="polite">
+              <span id={mismatchId} className="field-error is-reserved" aria-live="polite">
                 {confirmError}
               </span>
             </div>
