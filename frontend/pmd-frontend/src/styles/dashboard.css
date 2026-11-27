@@ -329,7 +329,7 @@
 .workspace-summary-panel {
   position: relative;
   overflow: hidden;
-  padding: 12px 16px;
+  padding: 12px 16px 26px; /* bottom room for the 0/24h axis labels so the metrics row never runs into them */
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--surface2);
@@ -646,6 +646,7 @@
 
 .assign-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the single track must not grow to the widest child (selected project name, chips) */
   gap: 12px;
   min-width: 0;
   min-height: 380px;
@@ -710,6 +711,7 @@
 }
 
 .assign-panel-body {
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
@@ -1306,6 +1308,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%; /* in a column flex header (align-items: flex-start) the box would otherwise be as wide as the text */
 }
 
 .clamp-2 {
