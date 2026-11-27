@@ -1,3 +1,8 @@
+html {
+  /* Reserve the scrollbar lane so switching tabs/routes between short and tall pages does not shift every card sideways. */
+  scrollbar-gutter: stable;
+}
+
 :root {
   font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
   line-height: 1.5;
