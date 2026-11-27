@@ -2590,6 +2590,10 @@ body[data-theme='dark'] .profile-avatar-overlay-icon {
 /* "My data" (export / delete account): a small, quiet toggle at the bottom of the profile. */
 .profile-mydata {
   margin-top: 4px;
+  width: 100%;
+  min-width: 0;
+  /* Opening it must not widen the profile card: its text never sets the card's width. */
+  contain: inline-size;
 }
 
 .profile-mydata-toggle {
