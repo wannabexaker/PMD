@@ -1630,6 +1630,7 @@
 
 .audit-table {
   width: 100%;
+  min-width: 760px; /* below this the nine fixed columns shrank to one letter; let the wrapper scroll instead */
   border-collapse: collapse;
   table-layout: fixed;
   font-size: 0.78rem;

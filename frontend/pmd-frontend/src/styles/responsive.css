@@ -320,7 +320,7 @@
   .workspace-inline-editor-overlay,
   .profile-avatar-context-window,
   .modal {
-    width: min(96vw, 640px) !important;
+    width: min(calc(100vw - 24px), 640px) !important; /* overlay padding is 12px a side; 96vw overflowed it below 600px */
     max-height: calc(100vh - 24px);
     margin: 0;
   }
