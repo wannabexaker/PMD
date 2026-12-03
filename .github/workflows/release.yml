@@ -2,7 +2,7 @@ name: Release
 
 # Builds the backend image the Pi runs. The frontend is not built here: Vercel
 # builds and serves it straight from the repo. Nothing deploys automatically;
-# the Pi pulls a pinned :<sha> or :v* tag by hand (docs/OPERATIONS.md).
+# the Pi pulls a pinned :<sha> or :v* tag by hand (PMD_BACKEND_TAG in its .env).
 on:
   push:
     branches:

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Back up PMD's MongoDB database and uploads on the Pi. PREPARED, NOT SCHEDULED.
 #
-# Before the first run (see docs/OPERATIONS.md, "Backups"):
+# Before the first run:
 #   1. The Terms and Privacy Policy say there are no backups. They must be rewritten
-#      first (docs/legal/README.md, R3) — a dump taken before that contradicts them.
+#      first — a dump taken before that contradicts them.
 #   2. BACKUP_ROOT should be off the SD card (external drive or another host).
 #
 # What it does, each run:

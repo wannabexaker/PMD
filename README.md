@@ -6,7 +6,7 @@ A web app for running small-team projects: create a workspace, invite people, sp
 
 ## Overview
 
-Full-stack application combining a React/Vite frontend, a Spring Boot REST API, and MongoDB. In production the frontend is on Vercel and the API runs on a Raspberry Pi behind a Cloudflare Tunnel (see [docs/OPERATIONS.md](docs/OPERATIONS.md)). For local development on Windows, a double-click batch launcher (PMD Control) handles service orchestration, health checks, and dynamic port assignment. Docker provides MongoDB and MailHog for development; the same stack can run fully containerized for review.
+Full-stack application combining a React/Vite frontend, a Spring Boot REST API, and MongoDB. In production the frontend is on Vercel and the API runs on a Raspberry Pi behind a Cloudflare Tunnel. For local development on Windows, a double-click batch launcher (PMD Control) handles service orchestration, health checks, and dynamic port assignment. Docker provides MongoDB and MailHog for development; the same stack can run fully containerized for review.
 
 ## Features
 
@@ -66,7 +66,7 @@ cd PMD
 cp .env.example .env
 ```
 
-Edit `.env` with your local values. The Pi deployment uses `.env.pi.example` as its template (see `docs/OPERATIONS.md`).
+Edit `.env` with your local values. The Pi deployment uses `.env.pi.example` as its template.
 
 Docker must be running before starting any PMD mode.
 
@@ -114,8 +114,6 @@ PMD/
 │   ├── db_restore.ps1         — MongoDB restore
 │   └── pi/                    — Pi helpers (admin mode, backup)
 ├── docs/
-│   ├── OPERATIONS.md          — Pi runbook
-│   ├── db-runbook.md
 │   ├── error-contract.md
 │   └── legal/                 — Terms and Privacy Policy (shown in the app)
 ├── .runtime/                  — runtime state (gitignored)

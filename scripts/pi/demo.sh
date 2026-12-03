@@ -17,7 +17,7 @@ cd "$(dirname "$0")/../.."
 compose=(docker compose -f docker-compose.pi.yml)
 
 if [ ! -f .env ]; then
-  echo "No .env next to docker-compose.pi.yml (see docs/OPERATIONS.md)." >&2
+  echo "No .env next to docker-compose.pi.yml (copy .env.pi.example to .env and fill it in)." >&2
   exit 1
 fi
 

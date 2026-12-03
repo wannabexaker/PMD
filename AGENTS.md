@@ -14,7 +14,7 @@ teams, roles, projects, assignments, comments, an audit log, and GDPR export/era
 workspaces expire after 7 days, and accounts, workspaces, uploads and request sizes are capped
 (see the `PMD_LIMITS_*` / `PMD_UPLOADS_*` settings in `docker-compose.pi.yml`). If the API does
 not answer, the auth screens show a "demo — backend is offline" notice. Start/stop only through
-`./scripts/pi/demo.sh` in `~/projects/pmd` (see `docs/OPERATIONS.md`), and only when the owner asks.
+`./scripts/pi/demo.sh` in `~/projects/pmd` (runbook: `.scratch/2026-12-03-pi-operations.md`, local only), and only when the owner asks.
 
 ## Stack and layout
 
@@ -94,7 +94,7 @@ Platform admin is granted on demand with `scripts/pi/admin-mode.sh on|off|status
   annotation-driven index creation, so `@Indexed` does nothing. Add new indexes as a new migration.
 - **`docs/legal/*.md` is user-visible.** The `/terms` and `/privacy` pages import it at build time
   (`?raw`). No internal notes or `[TO BE …]` markers in those files; internal notes go in
-  `docs/legal/README.md`. The frontend Docker image therefore builds from the repo root.
+  `.scratch/2026-12-03-legal-notes.md` (local only). The frontend Docker image therefore builds from the repo root.
 - **CSP lives in two places** — `frontend/pmd-frontend/vercel.json` and `nginx.conf`. Keep them in
   lockstep; `img-src` must allow `blob:` or avatar cropping breaks.
 - **Deploy stacks fail fast on missing secrets** (`${VAR:?}`). A new required variable must also be
@@ -113,9 +113,9 @@ Platform admin is granted on demand with `scripts/pi/admin-mode.sh on|off|status
 
 ## Further reading
 
-In the repo: `docs/OPERATIONS.md` (Pi runbook: layout, move, backups), `docs/db-runbook.md`,
-`docs/error-contract.md`, `docs/legal/README.md`.
+In the repo: `docs/error-contract.md` (the API error envelope and codes).
 
-Local only (gitignored, present on the owner's machine): `docs/DEPLOY_OLAMOV.md` (the go-live
-runbook) and `.scratch/2026-11-20-from-netsentry-proposed-fixes.md` (the shared direction for all
-projects).
+Local only (gitignored `.scratch/`, on the owner's machine): `2026-12-03-pi-operations.md` (Pi
+runbook: layout, start/stop, updates, backups), `2026-12-03-legal-notes.md` (internal notes behind
+the Terms and Privacy Policy), `2026-12-03-db-runbook.md`, `2026-12-03-deploy-olamov.md` (the go-live
+runbook) and `2026-11-20-from-netsentry-proposed-fixes.md` (the shared direction for all projects).
