@@ -104,5 +104,5 @@ docker start pmd-backend-1
 
 ## Platform admin
 
-`scripts/pi/admin-mode.sh on|off|status` — flips the admin flag for the one allowed account,
-on demand. Needs mongo running.
+`PMD_ADMIN_EMAIL=<account> scripts/pi/admin-mode.sh on|off|status` — flips the admin flag for
+the one allowed account (one of `PMD_SECURITY_ADMIN_EMAILS`), on demand. Needs mongo running.
