@@ -7,6 +7,7 @@ import { fetchProjects } from './api/projects'
 import { fetchMe, googleLogin, login, logoutSession, register } from './api/auth'
 import { API_BASE_URL, getAuthToken, isApiError, refreshAccessToken, resolveAssetUrl as resolveStoredAssetUrl } from './api/http'
 import { loginRedirectState, readRegisteredEmail, readReturnPath, withRegisteredEmail } from './auth/returnPath'
+import { LandingPage } from './components/LandingPage'
 import { LoginForm } from './components/LoginForm'
 // Route-level code splitting: the heavy authed pages load on demand so the
 // initial bundle stays small. lazy() needs a default export, so the named
@@ -1022,7 +1023,7 @@ function AppView({
             className="brand brand-link"
             onClick={() => {
               if (!isAuthed) {
-                navigate('/login')
+                navigate('/')
                 return
               }
               if (workspaceRequired) {
@@ -1031,7 +1032,7 @@ function AppView({
               }
               navigate('/dashboard')
             }}
-            aria-label="Go to dashboard"
+            aria-label={isAuthed ? 'Go to dashboard' : 'Go to home page'}
           >
             <Logo size={26} />
           </button>
@@ -1372,7 +1373,7 @@ function AppView({
         ) : null}
         <Suspense fallback={<PmdLoader size="md" variant="panel" />}>
         <Routes>
-          <Route path="/" element={<Navigate to={isAuthed ? preferredAuthedRoute : '/login'} replace />} />
+          <Route path="/" element={isAuthed ? <Navigate to={preferredAuthedRoute} replace /> : <LandingPage />} />
           <Route
             path="/dashboard"
             element={
