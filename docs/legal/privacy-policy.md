@@ -116,14 +116,18 @@ declined anything.
 
 ### 4.2 Sign in with Google (optional)
 
-**What PMD receives:** if you choose to sign in with Google, Google sends PMD a signed
-sign-in token. PMD reads these details from it: your Google account id, your email address
-and whether Google has verified it, your first and last name, and your full name. The token
-can also carry a link to your Google profile picture; PMD does not read, copy or store it.
-PMD gets no access to anything else in your Google account, such as Gmail, Drive, Calendar or
-your contacts, and it never sees your Google password.
+**Data accessed:** if you choose to sign in with Google, Google sends PMD a signed sign-in
+token. PMD reads these details from it: your Google account id, your email address and
+whether Google has verified it, your first and last name, and your full name. The token can
+also carry a link to your Google profile picture; PMD does not read, copy or store it. PMD
+gets no access to anything else in your Google account, such as Gmail, Drive, Calendar or your
+contacts, and it never sees your Google password.
 
-**What PMD stores:**
+**How it is used:** to create your account, to sign you in without a PMD password, and to
+show your name and email address in your PMD profile. Data received from Google is used for
+nothing else: not for advertising, not for profiling, and not to train AI models.
+
+**What is stored:**
 
 - If the sign-in creates a new PMD account: your email address, your first and last name,
   your full name as your display name, and your Google account id (`googleId`).
@@ -132,16 +136,22 @@ your contacts, and it never sees your Google password.
 
 The token itself is checked and then discarded. It is not stored.
 
-**Why:** to create your account, and to sign you in without a PMD password. Data received
-from Google is used for nothing else: not for advertising, and not for profiling.
+**How it is protected:** it travels over encrypted connections (HTTPS), and it is stored in
+PMD's own database, which cannot be reached from the internet (section 12).
 
-**Who sees it:** your name and email address become part of your PMD profile and are
-treated like any other profile (section 9). PMD does not sell data received from Google. The
-only other companies it passes through are the providers in section 11 that deliver the service.
+**Who it is shared with:** your name and email address become part of your PMD profile and
+are treated like any other profile (section 9). PMD does not sell data received from Google.
+The only other companies it passes through are the providers in section 11 that deliver the
+service.
 
-**Kept for:** as long as your account exists. It is deleted with the account (section 14.2).
-Removing PMD from your Google Account's connections stops the Google sign-in, but does not
-delete your PMD account.
+**How long it is kept, and how to delete it:** it is kept as long as your account exists. You
+can delete your account yourself, in the app, and this data is deleted with it straight away
+(sections 14.1 and 14.2). You can also ask by email (section 14.3). Removing PMD from your
+Google Account's connections stops the Google sign-in, but does not delete your PMD account.
+
+**Limited Use:** PMD's use and transfer of information received from Google APIs adheres to the
+[Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
+including the Limited Use requirements.
 
 **Legal basis:** performance of a contract (Article 6(1)(b) GDPR) — this is the sign-in
 method you chose. If you do not use Google sign-in, no `googleId` is stored and Google is
@@ -573,7 +583,7 @@ Under the GDPR you have the right to:
 
 ### 14.1 Doing it yourself, in the app
 
-Both of these are on your profile page, under **"Your data"**:
+Both of these are on your profile page, under **"My data"**:
 
 - **Export** (`GET /api/auth/me/export`) — downloads a JSON file containing your profile,
   workspace memberships, sessions, security events, notification and panel preferences,
