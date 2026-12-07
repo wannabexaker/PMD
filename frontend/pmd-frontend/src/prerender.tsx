@@ -14,8 +14,8 @@ const PAGES: Record<string, { path: string; element: ReactElement }> = {
 
 /**
  * Static HTML of the public pages, keyed by output file. Used only at build time (prerender.mjs):
- * some readers, Google's OAuth branding check among them, do not run JavaScript. In a browser
- * the app replaces this markup as soon as it starts.
+ * some readers, Google's OAuth branding check among them, do not run JavaScript. On the
+ * home page the app replaces this markup as soon as it starts; the legal pages stay static.
  */
 export function renderPublicPages(): Record<string, string> {
   return Object.fromEntries(
@@ -25,9 +25,9 @@ export function renderPublicPages(): Record<string, string> {
           <div className="prerendered">
             <header className="topbar">
               <div className="topbar-inner">
-                <span className="brand">
+                <a className="brand brand-link" href="/" aria-label="Go to home page">
                   <Logo size={26} />
-                </span>
+                </a>
               </div>
             </header>
             <main className="container">{element}</main>

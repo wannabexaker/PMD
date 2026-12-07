@@ -22,8 +22,8 @@ export function LandingPage() {
         <h1>PMD</h1>
         <p className="landing-tagline">Project Management Dashboard</p>
         <p className="muted">
-          PMD is a web app where teams organise their projects: who is in the team, what they are working on, and how
-          far along it is.
+          PMD is a web app for managing projects as a team. Its purpose is to keep in one place who is in the team,
+          what everyone is working on, and how far along each project is.
         </p>
         <div className="landing-actions">
           <Link className="btn btn-primary" to="/login">
