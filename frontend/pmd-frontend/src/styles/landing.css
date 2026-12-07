@@ -1,5 +1,10 @@
 /* Public home page at "/" for visitors who are not signed in. */
 
+/* Set by public/boot.js: the app is about to open, so skip the prerendered home page. */
+.has-session .prerendered {
+  display: none;
+}
+
 .landing {
   box-sizing: border-box;
   max-width: 760px;

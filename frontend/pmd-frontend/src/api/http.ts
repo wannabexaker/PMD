@@ -159,7 +159,7 @@ async function doFetch(path: string, options: RequestInit | undefined, token: st
   })
 }
 
-function readCookie(name: string): string | null {
+export function readCookie(name: string): string | null {
   if (typeof document === 'undefined') return null
   const prefix = `${encodeURIComponent(name)}=`
   const parts = document.cookie.split(';')

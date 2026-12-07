@@ -5,7 +5,7 @@ import type { LoginPayload, Project, RegisterPayload, RegisterResponse, User, Us
 import { fetchUsers } from './api/users'
 import { fetchProjects } from './api/projects'
 import { fetchMe, googleLogin, login, logoutSession, register } from './api/auth'
-import { API_BASE_URL, getAuthToken, isApiError, refreshAccessToken, resolveAssetUrl as resolveStoredAssetUrl } from './api/http'
+import { API_BASE_URL, getAuthToken, isApiError, readCookie, refreshAccessToken, resolveAssetUrl as resolveStoredAssetUrl } from './api/http'
 import { loginRedirectState, readRegisteredEmail, readReturnPath, withRegisteredEmail } from './auth/returnPath'
 import { LandingPage } from './components/LandingPage'
 import { LoginForm } from './components/LoginForm'
@@ -1002,7 +1002,12 @@ function AppView({
     }
   }, [activeTourStep, location.pathname, tourHighlightRect, tourOpen, tourResolvedStepId])
 
-  if (authLoading) {
+  // The public pages do not wait for the session check. Home does when there may be a session
+  // (the CSRF cookie), so a signed-in user goes straight to the app.
+  const showWithoutSession =
+    ['/privacy', '/terms'].includes(location.pathname) || (location.pathname === '/' && !readCookie('PMD_CSRF'))
+
+  if (authLoading && !showWithoutSession) {
     return (
       <div className="container">
         <PmdLoader size="lg" variant="fullscreen" label="Loading..." />
