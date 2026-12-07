@@ -495,7 +495,7 @@ PMD is deliberately small, but it does not run entirely alone.
 
 | Who | What they do for PMD | Where | Their terms |
 | --- | --- | --- | --- |
-| **Vercel Inc.** | Hosts the React frontend (the HTML, CSS and JavaScript) and proxies API calls to the backend. | United States | <https://vercel.com/legal/privacy-policy> |
+| **Vercel Inc.** | Hosts the React frontend (the HTML, CSS and JavaScript) only. API calls go from your browser to the backend through Cloudflare, not through Vercel. | United States | <https://vercel.com/legal/privacy-policy> |
 | **Cloudflare, Inc.** | Sits in front of PMD as CDN and edge network, and provides the Turnstile anti-bot check. All backend traffic passes through an encrypted Cloudflare Tunnel. | United States | <https://www.cloudflare.com/privacypolicy/> |
 | **Google Ireland Ltd / Google LLC** | Provides "Sign in with Google", only if you choose to use it. | United States / Ireland | <https://policies.google.com/privacy> |
 
