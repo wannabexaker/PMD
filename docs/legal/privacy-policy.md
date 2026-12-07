@@ -5,7 +5,7 @@
 > by one independent developer; this notice may be refined over time, including with legal
 > advice, and material changes are notified as described in section 19.
 
-**Version:** 2026-11-27 (beta)
+**Version:** 2026-12-07 (beta)
 **In force:** yes — this notice applies to your use of PMD.
 **Applies to:** the PMD web application at <https://pmd.olamov.com>.
 
@@ -116,11 +116,32 @@ declined anything.
 
 ### 4.2 Sign in with Google (optional)
 
-**What:** if you choose to sign in with Google, PMD stores your Google account subject id
-(`googleId`) alongside your account, so it can recognise you next time. PMD receives your
-email address and basic profile details from Google as part of that sign-in.
+**What PMD receives:** if you choose to sign in with Google, Google sends PMD a signed
+sign-in token. PMD reads these details from it: your Google account id, your email address
+and whether Google has verified it, your first and last name, and your full name. The token
+can also carry a link to your Google profile picture; PMD does not read, copy or store it.
+PMD gets no access to anything else in your Google account, such as Gmail, Drive, Calendar or
+your contacts, and it never sees your Google password.
 
-**Why:** so you can sign in without a PMD password.
+**What PMD stores:**
+
+- If the sign-in creates a new PMD account: your email address, your first and last name,
+  your full name as your display name, and your Google account id (`googleId`).
+- If you already have a PMD account with the same email address: only the `googleId` is
+  added, and your email is marked as verified. Your name is left as it is.
+
+The token itself is checked and then discarded. It is not stored.
+
+**Why:** to create your account, and to sign you in without a PMD password. Data received
+from Google is used for nothing else: not for advertising, and not for profiling.
+
+**Who sees it:** your name and email address become part of your PMD profile and are
+treated like any other profile (section 9). PMD does not sell data received from Google. The
+only other companies it passes through are the providers in section 11 that deliver the service.
+
+**Kept for:** as long as your account exists. It is deleted with the account (section 14.2).
+Removing PMD from your Google Account's connections stops the Google sign-in, but does not
+delete your PMD account.
 
 **Legal basis:** performance of a contract (Article 6(1)(b) GDPR) — this is the sign-in
 method you chose. If you do not use Google sign-in, no `googleId` is stored and Google is
@@ -329,7 +350,7 @@ Cloudflare's own processing (section 11).
 - **No reading of your project content** for any purpose other than running the service.
 
 The live site loads resources from exactly three origins: PMD itself,
-`accounts.google.com` (only if you use Google sign-in), and `challenges.cloudflare.com`
+`accounts.google.com` (Google's sign-in button, loaded on the login and registration pages), and `challenges.cloudflare.com`
 (the anti-bot widget). This was checked against the running site, not just the code.
 
 ## 7. Cookies
